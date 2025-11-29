@@ -1,7 +1,5 @@
-// src/App.js
 import React, { useState, useMemo } from "react";
 
-// Your fake “database” of articles
 const ARTICLES = [
   {
     id: 1,
@@ -24,13 +22,12 @@ const ARTICLES = [
     body:
       "Flexbox is a powerful layout mode in CSS3. In this guide we will cover the basic properties and how to build responsive layouts."
   }
-  // add a few more articles if you want
+
 ];
 
-// helper to highlight matches
 function highlight(text, query) {
   if (!query) return text;
-  const regex = new RegExp(`(${query})`, "ig"); // case-insensitive
+  const regex = new RegExp(`(${query})`, "ig"); 
   const parts = text.split(regex);
   return parts.map((part, i) =>
     regex.test(part) ? (
@@ -44,7 +41,6 @@ function highlight(text, query) {
 function App() {
   const [query, setQuery] = useState("");
 
-  // filter articles based on query
   const filtered = useMemo(() => {
     if (!query) return ARTICLES;
     const q = query.toLowerCase();
